@@ -22,6 +22,9 @@
         /* LINHA 2: CÓDIGO DE BARRAS GERADO PELO COD_OUTRO (MESMO NÚMERO QUE SAI EMBAIXO) */
         .barcode-img { position: absolute; left: 0.40cm; top: 0.62cm; width: 3.30cm; height: 0.62cm; }
 
+        /* DATA DE CADASTRO DO PRODUTO, À DIREITA DO CÓDIGO DE BARRAS */
+        .cadastro { left: 3.80cm; top: 0.82cm; width: 1.90cm; height: 0.40cm; font-size: 8pt; line-height: 1.1; }
+
         /* LINHA 3: CÓDIGO (COD_OUTRO) */
         .codigo { top: 1.30cm; width: 5.30cm; height: 0.42cm; font-size: 9.5pt; line-height: 1.1; }
 
@@ -34,6 +37,7 @@
 <body>
     <div class="bloco unidade">ORIGINAL AUTO PARTS</div>
     <img class="barcode-img" src="{$imagem_cod_outro}" onerror="this.style.display='none';" alt="Código de Barras">
+    <div class="bloco cadastro">{$cadastro}</div>
     <div class="bloco codigo">{$cod_outro}</div>
     <div class="bloco descricao">{$descricao}</div>
 </body>
