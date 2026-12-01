@@ -176,8 +176,8 @@
         <tr>
             <td class="lbl">Cnpj/Cpf:</td>
             <td class="val">{$pessoa_cpf_cnpj}</td>
-            <td class="lbl">Vendedor:</td>
-            <td class="val">{$pessoa_responsavel_id} - {$pessoa_responsavel_descricao}</td>
+            <td class="lbl">Responsável / Técnico:</td>
+            <td class="val">{$pessoa_responsavel_id} - {$pessoa_responsavel_descricao}<br><!--[participantes]-->{$pessoa_descricao_participante}&nbsp;&nbsp;<!--[/participantes]--></td>
         </tr>
         <tr>
             <td class="lbl">Telefone / E-mail:</td>
@@ -193,10 +193,6 @@
             <td class="val">{$contato} {$contato_fone}</td>
             <td class="lbl">Contato E-mail:</td>
             <td class="val">{$contato_email}</td>
-        </tr>
-        <tr>
-            <td class="lbl">Participante:</td>
-            <td class="val" colspan="3"><!--[participantes]--><span class="bold">{$pessoa_descricao_participante}</span>&nbsp;&nbsp;<!--[/participantes]--></td>
         </tr>
     </table>
 
