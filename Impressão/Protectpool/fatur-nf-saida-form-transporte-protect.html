@@ -22,127 +22,92 @@
             width: 13cm;
             height: 8cm;
             margin: 0 !important;
-            padding: 0.15cm 0.35cm; /* Margem interna reduzida para acomodar fontes grandes */
+            padding: 0 !important; /* Padding no html E no body somava a margem 2x e estourava a direita */
             background-color: #ffffff;
-            overflow: hidden; /* Elimina rolagens; a quebra real de página é evitada pelo .label-content abaixo */
+            overflow: hidden; /* Elimina rolagens; a quebra real de página é evitada pela altura travada abaixo */
         }
 
-        /* CONTAINER COM ALTURA TRAVADA: impede que nomes longos (2 linhas) estourem
-           a altura da etiqueta e empurrem o DOMPDF a criar uma página/etiqueta extra em branco. */
-        .label-content {
-            width: 100%;
-            height: 7.5cm;
-            overflow: hidden;
-            page-break-inside: avoid;
-            page-break-after: avoid;
-        }
-
-        .bold {
-            font-weight: bold;
-        }
-
-        /* FONTE ÚNICA (16px) PARA TODOS OS CAMPOS + MARGEM SUPERIOR FIXA (EM CM):
-           distribui o conteúdo pela etiqueta. Margem calculada com folga para o pior caso
-           (remetente E destinatário quebrando em 2 linhas cada) sem nunca passar de 1 página —
-           NÃO aumentar o font-size ou o margin-top sem checar essa folga, senão a etiqueta
-           volta a sair em 2 páginas (a 2ª quase em branco) no DOMPDF. */
-        .sender-title {
-            font-size: 16px;
-            font-weight: bold;
-            text-transform: uppercase;
-            line-height: 1.15;
-            margin-top: 0;
-        }
-
-        .label-type {
-            font-size: 16px;
-            font-weight: bold;
-            line-height: 1.15;
-            margin-top: 0.3cm;
-        }
-
-        .recipient-name {
-            font-size: 16px;
-            font-weight: bold;
-            text-transform: uppercase;
-            line-height: 1.15;
-            margin-top: 0.3cm;
-        }
-
-        .address-info {
-            font-size: 16px;
-            font-weight: bold;
-            text-transform: uppercase;
-            line-height: 1.15;
-            margin-top: 0.3cm;
-        }
-
-        .cep-info {
-            font-size: 16px;
-            font-weight: bold;
-            line-height: 1.15;
-            margin-top: 0.3cm;
-        }
-
-        /* METADADOS EM LINHA LADO A LADO */
-        .meta-container {
-            width: 100%;
-            margin-top: 0.3cm;
-        }
-        .meta-table {
-            width: 100%;
+        /* TABELA COM ALTURA FIXA POR LINHA: os campos ficam espalhados pela etiqueta inteira,
+           com nome curto ou longo. Linhas de nome (.l2) reservam 2 linhas de texto, as demais (.l1) 1 linha,
+           e o texto fica centralizado na faixa: 3 x 1.40cm + 4 x 0.85cm = 7.60cm (< 8cm da etiqueta).
+           NÃO aumentar o font-size ou as alturas sem refazer essa conta, senão sai uma 2ª página em branco.
+           MARGENS: esquerda colada (0.15cm) e direita com limite de folga (0.80cm):
+           13cm - 0.15cm - 0.80cm = 12.05cm de largura útil, nomes longos quebram de linha sem cortar. */
+        .label-table {
+            width: 12.05cm;
+            margin: 0;
             border-collapse: collapse;
+            table-layout: fixed;
+            page-break-inside: avoid;
         }
-        .meta-table td {
+        .label-table td {
             padding: 0;
-            font-size: 16px;
+            font-size: 18px;
             font-weight: bold;
-            vertical-align: middle;
             line-height: 1.15;
+            vertical-align: middle;
+            word-wrap: break-word; /* Palavra maior que a linha quebra em vez de passar da margem */
         }
 
-        .transport-info {
-            font-size: 16px;
-            font-weight: bold;
-            line-height: 1.15;
-            margin-top: 0.3cm;
+        /* TRAVA DE SEGURANÇA: se dois nomes passarem de 2 linhas ao mesmo tempo, o fim é cortado
+           em vez do DOMPDF gerar uma 2ª etiqueta (com 1 nome de 3 linhas ainda cabe inteiro) */
+        .label-wrap {
+            position: absolute;
+            top: 0.15cm;   /* 0.15cm + 7.70cm = 7.85cm, sempre dentro dos 8cm da etiqueta */
+            left: 0.15cm;
+            width: 12.05cm;
+            height: 7.70cm;
+            overflow: hidden;
+        }
+
+        .label-table tr.l2 td { height: 1.40cm; }
+        .label-table tr.l1 td { height: 0.85cm; }
+
+        .upper {
+            text-transform: uppercase;
         }
     </style>
 </head>
 <body>
 
-    <div class="label-content">
-
+    <div class="label-wrap">
+    <table class="label-table">
         <!-- Remetente / Unidade Emissora -->
-        <div class="sender-title">{$pessoa_unidade_descricao}</div>
+        <tr class="l2">
+            <td colspan="2" class="upper">{$pessoa_unidade_descricao}</td>
+        </tr>
 
         <!-- Tipo de Etiqueta -->
-        <div class="label-type">Destinatário</div>
+        <tr class="l1">
+            <td colspan="2">Destinatário</td>
+        </tr>
 
         <!-- Nome do Destinatário -->
-        <div class="recipient-name">{$pessoa_descricao}</div>
+        <tr class="l2">
+            <td colspan="2" class="upper">{$pessoa_descricao}</td>
+        </tr>
 
         <!-- Cidade / UF -->
-        <div class="address-info">{$local_municipio_descricao} / {$local_uf_descricao}</div>
+        <tr class="l1">
+            <td colspan="2" class="upper">{$local_municipio_descricao} / {$local_uf_descricao}</td>
+        </tr>
 
         <!-- CEP -->
-        <div class="cep-info">CEP {$cep}</div>
+        <tr class="l1">
+            <td colspan="2">CEP {$cep}</td>
+        </tr>
 
         <!-- NF e Volume Alinhados Lado a Lado na Horizontal -->
-        <div class="meta-container">
-            <table class="meta-table">
-                <tr>
-                    <td style="width: 50%; text-align: left;">NF: {$codigo}</td>
-                    <td style="width: 50%; text-align: left;">Volume: {$volume_qtde}</td>
-                </tr>
-            </table>
-        </div>
+        <tr class="l1">
+            <td style="width: 50%;">NF: {$codigo}</td>
+            <td style="width: 50%;">Volume: {$volume_qtde}</td>
+        </tr>
 
         <!-- Transportadora -->
-        <div class="transport-info">
-            Transportadora: {$pessoa_transportadora_descricao}
-        </div>
-
+        <tr class="l2">
+            <td colspan="2">Transportadora: {$pessoa_transportadora_descricao}</td>
+        </tr>
+    </table>
     </div>
 
 </body>
