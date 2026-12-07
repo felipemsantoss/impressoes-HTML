@@ -1,0 +1,136 @@
+<!--[main]-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Etiquetas de Código de Barras</title>
+    <style>
+        /* CONFIGURAÇÃO GLOBAL DE SINTAXE E ENCODING */
+        * {
+            font-family: Arial, Helvetica, sans-serif !important;
+            box-sizing: border-box !important;
+            font-weight: normal !important; /* ABSOLUTAMENTE NADA EM NEGRITO */
+        }
+
+        /* BOBINA COM 3 ETIQUETAS LADO A LADO (MESMA PROPORÇÃO DA ETIQUETA "3 COLUNAS" DO SISTEMA):
+           FOLHA TODA COM 10.50cm x 6.00cm, UMA ETIQUETA A CADA 3.40cm */
+        @page {
+            size: 10.50cm 6.00cm;
+            margin: 0 !important;
+        }
+
+        /* NÃO COLOCAR HEIGHT NO HTML/BODY: EVITA O DOMPDF CRIAR UMA PÁGINA EXTRA */
+        html, body {
+            width: 10.50cm;
+            margin: 0 !important;
+            padding: 0 !important;
+            font-size: 6.5pt;
+            color: #000000;
+            background-color: #ffffff;
+        }
+
+        /* CADA ETIQUETA COM POSIÇÃO FIXA NA FOLHA (O DOMPDF IGNORA LARGURA DE COLUNA DE TABELA EM ETIQUETA PEQUENA).
+           CAIXA DE 0.30cm ATÉ 5.70cm DA FOLHA (FOLGA EM CIMA E EMBAIXO PARA O NÚMERO NÃO SER CORTADO NA BORDA).
+           TEXTO GRANDE DEMAIS É CORTADO EM VEZ DE GERAR PÁGINA NOVA */
+        .etq {
+            position: absolute;
+            top: 0.30cm;
+            width: 2.73cm;
+            height: 5.40cm;
+            overflow: hidden;
+        }
+        .etq-1 { left: 0.69cm; }
+        .etq-2 { left: 4.09cm; }
+        .etq-3 { left: 7.49cm; }
+
+        /* BLOCO TODO (DESCRIÇÃO, REF/COD, CÓDIGO DE BARRAS E NÚMERO) CENTRALIZADO NA ALTURA DA ETIQUETA:
+           DESCRIÇÃO CURTA OU LONGA, A SOBRA FICA DIVIDIDA IGUAL EM CIMA E EMBAIXO */
+        .etq table {
+            width: 2.73cm;
+            height: 5.40cm;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+        .etq td {
+            height: 5.40cm;
+            padding: 0;
+            vertical-align: middle;
+        }
+
+        /* DESCRIÇÃO DO PRODUTO: CABE ATÉ ~12 LINHAS (~190 LETRAS) COM TUDO INTEIRO.
+           NÃO COLOCAR MAX-HEIGHT/OVERFLOW AQUI: O DOMPDF CORTA O TEXTO MAS JOGA O REF PARA BAIXO DO NÚMERO.
+           SE PASSAR DISSO, O QUE SOBRA É CORTADO EMBAIXO PELA CAIXA DA ETIQUETA (NÃO GERA PÁGINA NOVA) */
+        .desc {
+            font-size: 6.5pt;
+            line-height: 1.3;
+            word-wrap: break-word;
+        }
+
+        /* LINHA DE REFERÊNCIA (ID DO PRODUTO) E CÓDIGO DO FABRICANTE */
+        .ref {
+            height: 0.32cm;
+            overflow: hidden;
+            white-space: nowrap;
+            font-size: 6.5pt;
+            line-height: 1.3;
+        }
+
+        /* CÓDIGO DE BARRAS */
+        .barcode-img {
+            display: block;
+            width: 2.73cm;
+            height: 1.00cm;
+            margin-top: 0.06cm;
+        }
+
+        /* NÚMERO DO CÓDIGO DE BARRAS EMBAIXO */
+        .cod-legivel {
+            margin-top: 0.04cm;
+            white-space: nowrap;
+            overflow: hidden;
+            font-size: 8.5pt;
+            line-height: 1.1;
+            letter-spacing: 0.3px;
+        }
+
+        /* TRUQUE DE SEGURANÇA: OCULTA O ELEMENTO SE A IMAGEM ESTIVER EM BRANCO OU NÃO FOR ENCONTRADA */
+        img[src=""], img:not([src]) {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ETIQUETA 1 -->
+    <div class="etq etq-1">
+        <table><tr><td>
+            <div class="desc">{$descricao}</div>
+            <div class="ref">REF: {$id}&nbsp;&nbsp;COD: {$cod_fabricante}</div>
+            <img class="barcode-img" src="{$imagem_codigo_barras}" onerror="this.style.display='none';" alt="Código de Barras">
+            <div class="cod-legivel">{$cod_barra}</div>
+        </td></tr></table>
+    </div>
+
+    <!-- ETIQUETA 2 -->
+    <div class="etq etq-2">
+        <table><tr><td>
+            <div class="desc">{$descricao}</div>
+            <div class="ref">REF: {$id}&nbsp;&nbsp;COD: {$cod_fabricante}</div>
+            <img class="barcode-img" src="{$imagem_codigo_barras}" onerror="this.style.display='none';" alt="Código de Barras">
+            <div class="cod-legivel">{$cod_barra}</div>
+        </td></tr></table>
+    </div>
+
+    <!-- ETIQUETA 3 -->
+    <div class="etq etq-3">
+        <table><tr><td>
+            <div class="desc">{$descricao}</div>
+            <div class="ref">REF: {$id}&nbsp;&nbsp;COD: {$cod_fabricante}</div>
+            <img class="barcode-img" src="{$imagem_codigo_barras}" onerror="this.style.display='none';" alt="Código de Barras">
+            <div class="cod-legivel">{$cod_barra}</div>
+        </td></tr></table>
+    </div>
+
+</body>
+</html>
+<!--[/main]-->
