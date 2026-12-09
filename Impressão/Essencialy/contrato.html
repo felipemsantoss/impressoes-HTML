@@ -350,19 +350,20 @@
     <p><span class="bold">13.4.</span> As partes elegem o foro da Comarca da Região Metropolitana de Maringá, Estado do Paraná, para dirimir as controvérsias oriundas deste contrato, com renúncia a qualquer outro, por mais privilegiado que seja.</p>
 
     <p style="margin-top: 14px;">E por estarem assim justas e contratadas, as partes firmam o presente instrumento em 2 (duas) vias de igual teor e forma, na presença das testemunhas abaixo.</p>
-    <p class="text-right">{$pes_un_local_municipio_descricao}, {$cadastro}.</p>
+    <p class="text-right">{$pes_un_local_municipio_descricao}, {$data_hoje}.</p>
 
     <!-- ASSINATURAS -->
     <div class="assinaturas">
-        <p>_______________________________<br><span class="bold">CONTRATANTE</span> (ASSISTIDO OU RESPONSÁVEL CONTRATUAL)</p>
+        <p>_______________________________<br><span class="bold">{$pessoa_descricao}</span> (ASSISTIDO OU RESPONSÁVEL CONTRATUAL)</p>
         <p>_______________________________<br><span class="bold">{$pessoa_unidade_descricao}</span> (CONTRATADA)</p>
     </div>
 
+    <!-- TESTEMUNHAS: MESMAS VARIÁVEIS DO CONTRATO USADAS NO TERMO ADITIVO DA CREDBEE -->
     <div class="testemunhas">
         <p>Testemunha 1:_______________________________</p>
-        <p>CPF: ____________________</p>
+        <p>Nome: {$testemunha_1_nome}&nbsp;&nbsp;&nbsp;&nbsp;CPF: {$testemunha_1_cpf}</p>
         <p style="margin-top: 12px;">Testemunha 2:_______________________________</p>
-        <p>CPF: ____________________</p>
+        <p>Nome: {$testemunha_2_nome}&nbsp;&nbsp;&nbsp;&nbsp;CPF: {$testemunha_2_cpf}</p>
     </div>
 
 </body>
