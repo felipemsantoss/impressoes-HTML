@@ -66,6 +66,8 @@
         .text-center { text-align: center; }
         .text-left { text-align: left; }
         .bold { font-weight: bold; }
+        /* MANTÉM AS QUEBRAS DE LINHA DIGITADAS NA OBSERVAÇÃO */
+        .preservar-linhas { white-space: pre-wrap !important; }
         .nowrap { white-space: nowrap; }
 
         /* GRADE ESTRUTURADA (FORM STYLE) - TRATAMENTO DE BORDAS SEPARATE */
@@ -150,6 +152,11 @@
             <td class="lbl-grid">Cliente:</td>
             <td class="val-grid" colspan="3"><span class="bold">{$pessoa_id} - {$pessoa_descricao}</span></td>
         </tr>
+        <!-- FICHA TÉCNICA: A VIEW bi_pcp_op SÓ TRAZ O ID DA FICHA (pcp_ficha_id); A DESCRIÇÃO AINDA NÃO ESTÁ MAPEADA -->
+        <tr>
+            <td class="lbl-grid">Ficha Técnica:</td>
+            <td class="val-grid" colspan="3"><span class="bold">{$pcp_ficha_id}</span></td>
+        </tr>
     </table>
 
     <table class="grid-table" style="margin-top: -6px;">
@@ -166,7 +173,7 @@
             <td style="width: 25%;"><span class="bold">Vencimento:</span> {$vencimento}</td>
         </tr>
         <tr>
-            <td colspan="4"><span class="bold">Observação:</span> {$obs}</td>
+            <td colspan="4"><span class="bold">Observação:</span><span class="preservar-linhas"> {$obs}</span></td>
         </tr>
     </table>
 
