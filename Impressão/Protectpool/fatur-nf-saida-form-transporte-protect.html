@@ -13,13 +13,13 @@
 
         /* CONFIGURAÇÃO DE TAMANHO DE BOBINA/ETIQUETA SUPORTADO PELO DOMPDF */
         @page {
-            size: 13cm 8cm;
+            size: 12cm 8cm;
             margin: 0px !important;
         }
 
         /* LIMITAÇÃO DO CANVAS DO CORPO PARA FORÇAR REDIMENSIONAMENTO CORRETO */
         html, body {
-            width: 13cm;
+            width: 12cm;
             height: 8cm;
             margin: 0 !important;
             padding: 0 !important; /* Padding no html E no body somava a margem 2x e estourava a direita */
@@ -32,9 +32,9 @@
            e o texto fica centralizado na faixa: 3 x 1.40cm + 4 x 0.85cm = 7.60cm (< 8cm da etiqueta).
            NÃO aumentar o font-size ou as alturas sem refazer essa conta, senão sai uma 2ª página em branco.
            MARGENS: esquerda colada (0.15cm) e direita com limite de folga (0.80cm):
-           13cm - 0.15cm - 0.80cm = 12.05cm de largura útil, nomes longos quebram de linha sem cortar. */
+           12cm - 0.15cm - 0.80cm = 11.05cm de largura útil, nomes longos quebram de linha sem cortar. */
         .label-table {
-            width: 12.05cm;
+            width: 11.05cm;
             margin: 0;
             border-collapse: collapse;
             table-layout: fixed;
@@ -42,7 +42,7 @@
         }
         .label-table td {
             padding: 0;
-            font-size: 18px;
+            font-size: 17px; /* 17px PARA OS NOMES CABEREM NA LARGURA MENOR (11.05cm) */
             font-weight: bold;
             line-height: 1.15;
             vertical-align: middle;
@@ -55,7 +55,7 @@
             position: absolute;
             top: 0.15cm;   /* 0.15cm + 7.70cm = 7.85cm, sempre dentro dos 8cm da etiqueta */
             left: 0.15cm;
-            width: 12.05cm;
+            width: 11.05cm;
             height: 7.70cm;
             overflow: hidden;
         }
